@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đào tạo 5G Công nghiệp 4.0 | Viettel</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root{
+      --viettel-red:#EE0033;
+      --navy:#1A1F3A;
+      --cyan:#00D4FF;
+      --purple:#7C3AED;
+      --text:#0F172A;
+      --muted:#64748B;
+      --light:#F8F9FB;
+    }
+
+    *{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      color:var(--text);
+      background:#fff;
+      overflow-x:hidden;
+    }
+
+    h1,h2,h3,h4{
+      font-family:'Be Vietnam Pro',sans-serif;
+      line-height:1.15;
+    }
+
+    .gradient-ai{
+      background:linear-gradient(135deg,var(--cyan),var(--purple));
+    }
+
+    .gradient-red{
+      background:linear-gradient(135deg,#ff174d,var(--viettel-red));
+    }
+
+    .glass{
+      backdrop-filter:blur(16px);
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+    }
+
+    .glow{
+      box-shadow:0 0 40px rgba(0,212,255,0.25);
+    }
+
+    .card-hover{
+      transition:all .35s ease;
+    }
+
+    .card-hover:hover{
+      transform:translateY(-8px);
+      box-shadow:0 20px 40px rgba(15,23,42,0.12);
+    }
+
+    .btn-primary{
+      transition:all .25s ease;
+    }
+
+    .btn-primary:hover{
+      transform:scale(1.02);
+      box-shadow:0 0 30px rgba(238,0,51,0.35);
+    }
+
+    .btn-primary:active{
+      transform:scale(.98);
+    }
+
+    .fade-up{
+      opacity:0;
+      transform:translateY(40px);
+      transition:all .8s ease;
+    }
+
+    .fade-up.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .hero-grid{
+      background-image:
+      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size:40px 40px;
+    }
+
+    .ai-border{
+      position:relative;
+      overflow:hidden;
+    }
+
+    .ai-border::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:linear-gradient(135deg,var(--cyan),transparent,var(--purple));
+      z-index:-1;
+      border-radius:20px;
+      opacity:.7;
+    }
+
+    .marquee{
+      animation:marquee 20s linear infinite;
+    }
+
+    @keyframes marquee{
+      from{transform:translateX(0)}
+      to{transform:translateX(-50%)}
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0px)}
+      50%{transform:translateY(-12px)}
+      100%{transform:translateY(0px)}
+    }
+
+    .floating{
+      animation:float 5s ease-in-out infinite;
+    }
+
+    .pulse-ring{
+      animation:pulse 2s infinite;
+    }
+
+    @keyframes pulse{
+      0%{box-shadow:0 0 0 0 rgba(0,212,255,.45)}
+      70%{box-shadow:0 0 0 25px rgba(0,212,255,0)}
+      100%{box-shadow:0 0 0 0 rgba(0,212,255,0)}
+    }
+
+    .fomo-toast{
+      animation:slideIn 1s ease forwards;
+    }
+
+    @keyframes slideIn{
+      from{
+        opacity:0;
+        transform:translateX(100%);
+      }
+      to{
+        opacity:1;
+        transform:translateX(0);
+      }
+    }
+
+    .text-gradient{
+      background:linear-gradient(135deg,var(--cyan),#fff,var(--purple));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    @media(max-width:768px){
+      h1{
+        line-height:1.1!important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-white">
+
+  <!-- NAV -->
+  <header class="fixed top-0 left-0 w-full z-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mt-4 glass rounded-full px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full gradient-red flex items-center justify-center">
+            <i data-lucide="radio-tower" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <p class="text-sm text-white/70">Đào tạo chuyên sâu</p>
+            <h3 class="text-white font-bold">5G Công nghiệp 4.0</h3>
+          </div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-8 text-white/80">
+          <a href="#overview" class="hover:text-white transition">Tổng quan</a>
+          <a href="#challenge" class="hover:text-white transition">Thách thức</a>
+          <a href="#architecture" class="hover:text-white transition">Kiến trúc</a>
+          <a href="#security" class="hover:text-white transition">Bảo mật</a>
+        </nav>
+
+        <a href="#cta"
+          class="btn-primary gradient-red text-white px-6 py-3 rounded-full font-semibold shadow-xl">
+          Khám phá ngay
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative min-h-screen bg-[#081120] hero-grid overflow-hidden flex items-center">
+    
+    <div class="absolute top-0 left-0 w-full h-full">
+      <div class="absolute top-20 left-10 w-72 h-72 bg-cyan-400/20 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-10 right-10 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl"></div>
+      <div class="absolute top-1/3 right-1/4 w-40 h-40 bg-red-500/20 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-40">
+      <div class="grid lg:grid-cols-2 gap-20 items-center">
+
+        <div class="fade-up">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 text-cyan-300 mb-8">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 pulse-ring"></span>
+            <span class="text-sm font-medium">
+              Kiến trúc mạng thế hệ mới cho nhà máy thông minh
+            </span>
+          </div>
+
+          <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-8">
+            5G Công nghiệp 4.0
+            <span class="block text-gradient mt-3">
+              Kết nối linh hoạt.
+              Độ trễ siêu thấp.
+            </span>
+          </h1>
+
+          <p class="text-xl text-slate-300 leading-8 max-w-2xl mb-10">
+            Khám phá cách mạng 5G tích hợp cùng hệ thống công nghiệp để tạo ra
+            nhà máy thông minh — nơi robot, cảm biến và hệ thống điều khiển vận hành
+            theo thời gian thực với độ tin cậy cực cao.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#overview"
+              class="btn-primary gradient-red text-white px-8 py-4 rounded-full font-semibold text-center shadow-xl">
+              Xem nội dung đào tạo
+            </a>
+
+            <a href="#architecture"
+              class="btn-primary border border-white/20 text-white px-8 py-4 rounded-full font-semibold text-center hover:bg-white/10">
+              Kiến trúc TACNET 4.0
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-6 mt-16">
+            <div>
+              <h3 class="text-4xl font-bold text-white counter" data-target="5">0</h3>
+              <p class="text-slate-400 mt-2">Nhóm Use Case</p>
+            </div>
+
+            <div>
+              <h3 class="text-4xl font-bold text-white counter" data-target="100">0</h3>
+              <p class="text-slate-400 mt-2">Kết nối linh hoạt</p>
+            </div>
+
+            <div>
+              <h3 class="text-4xl font-bold text-white counter" data-target="24">0</h3>
+              <p class="text-slate-400 mt-2">Giám sát thời gian thực</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative fade-up">
+          <div class="relative ai-border rounded-[24px] p-[2px] glow">
+            <div class="rounded-[24px] overflow-hidden bg-slate-900">
+              <img
+                src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?q=80&w=1400&auto=format&fit=crop"
+                alt="5G Smart Factory"
+                class="w-full h-[600px] object-cover lazy"
+                loading="lazy"
+              />
+
+              <div class="absolute inset-0 bg-gradient-to-t from-[#081120] via-transparent to-transparent"></div>
+
+              <div class="absolute bottom-6 left-6 right-6">
+                <div class="glass rounded-2xl p-6">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="text-cyan-300 text-sm mb-2">
+                        Hệ thống mạng thế hệ mới
+                      </p>
+                      <h3 class="text-white text-2xl font-bold">
+                        TACNET 4.0
+                      </h3>
+                    </div>
+
+                    <div class="w-14 h-14 rounded-full gradient-ai flex items-center justify-center">
+                      <i data-lucide="cpu" class="w-7 h-7 text-white"></i>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-4 mt-6">
+                    <div class="bg-white/5 rounded-xl p-4">
+                      <p class="text-slate-400 text-sm">5G Core</p>
+                    </div>
+
+                    <div class="bg-white/5 rounded-xl p-4">
+                      <p class="text-slate-400 text-sm">TSN</p>
+                    </div>
+
+                    <div class="bg-white/5 rounded-xl p-4">
+                      <p class="text-slate-400 text-sm">SDN</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="absolute -top-10 -right-10 floating">
+            <div class="glass px-5 py-4 rounded-2xl text-white">
+              <div class="flex items-center gap-3">
+                <i data-lucide="zap" class="w-5 h-5 text-cyan-300"></i>
+                <div>
+                  <p class="text-sm text-slate-300">Độ trễ cực thấp</p>
+                  <h4 class="font-bold">Real-time Control</h4>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section id="overview" class="py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-4xl mx-auto mb-24 fade-up">
+        <span class="inline-flex px-4 py-2 rounded-full bg-red-50 text-red-600 font-semibold mb-6">
+          PHẦN 1 • Bối cảnh & Yêu cầu
+        </span>
+
+        <h2 class="text-4xl md:text-5xl font-extrabold mb-8">
+          Công nghiệp 4.0 đang cần
+          <span class="text-red-600">một kiểu kết nối hoàn toàn mới</span>
+        </h2>
+
+        <p class="text-xl text-slate-600 leading-9">
+          Từ mạng có dây cứng nhắc sang hệ thống không dây linh hoạt —
+          nơi dây chuyền sản xuất có thể thay đổi nhanh chóng mà vẫn đảm bảo
+          độ trễ thấp, độ tin cậy cao và khả năng mở rộng lớn.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="card-hover fade-up bg-[#F8F9FB] p-10 rounded-3xl">
+          <div class="w-16 h-16 rounded-2xl gradient-red flex items-center justify-center mb-8">
+            <i data-lucide="move-right" class="w-8 h-8 text-white"></i>
+          </div>
+
+          <h3 class="text-2xl font-bold mb-5">
+            Nhu cầu chuyển dịch
+          </h3>
+
+          <p class="text-slate-600 leading-8">
+            Chuyển từ mạng có dây sang kết nối không dây linh hoạt để đáp ứng
+            yêu cầu sản xuất tùy biến và thay đổi dây chuyền nhanh chóng.
+          </p>
+        </div>
+
+        <div class="card-hover fade-up bg-[#F8F9FB] p-10 rounded-3xl">
+          <div class="w-16 h-16 rounded-2xl gradient-ai flex items-center justify-center mb-8">
+            <i data-lucide="wifi-off" class="w-8 h-8 text-white"></i>
+          </div>
+
+          <h3 class="text-2xl font-bold mb-5">
+            Hạn chế hiện tại
+          </h3>
+
+          <p class="text-slate-600 leading-8">
+            WLAN và Bluetooth truyền thống chưa đáp ứng được yêu cầu
+            về độ trễ siêu thấp và độ tin cậy khắt khe của hệ thống điều khiển.
+          </p>
+        </div>
+
+        <div class="card-hover fade-up bg-[#F8F9FB] p-10 rounded-3xl">
+          <div class="w-16 h-16 rounded-2xl bg-slate-900 flex items-center justify-center mb-8">
+            <i data-lucide="network" class="w-8 h-8 text-cyan-300"></i>
+          </div>
+
+          <h3 class="text-2xl font-bold mb-5">
+            Bài toán hội tụ
+          </h3>
+
+          <p class="text-slate-600 leading-8">
+            Tích hợp hệ thống OT cũ vào chuẩn mạng 5G mới một cách liền mạch
+            mà không làm gián đoạn hoạt động sản xuất.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASE -->
+  <section id="challenge" class="py-28 bg-[#081120] overflow-hidden">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-4xl mx-auto mb-24 fade-up">
+        <span class="inline-flex px-4 py-2 rounded-full bg-cyan-400/10 text-cyan-300 font-semibold mb-6">
+          5 Nhóm Use Case tiêu biểu
+        </span>
+
+        <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-8">
+          Những yêu cầu cực khó
+          <span class="text-cyan-300">mà mạng công nghiệp phải đáp ứng</span>
+        </h2>
+
+        <p class="text-xl text-slate-300 leading-9">
+          Không chỉ cần tốc độ. Hệ thống còn phải đồng bộ thời gian thực,
+          đảm bảo QoS và hoạt động ổn định trong môi trường sản xuất liên tục.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 xl:grid-cols-5 gap-6">
+
+        <div class="fade-up glass rounded-3xl p-8 card-hover">
+          <i data-lucide="bot" class="w-10 h-10 text-cyan-300 mb-6"></i>
+          <h3 class="text-white text-xl font-bold mb-4">Robot di động</h3>
+          <p class="text-slate-300 leading-7">
+            Yêu cầu độ trễ E2E cực thấp và định vị chính xác cao cho AGV.
+          </p>
+        </div>
+
+        <div class="fade-up glass rounded-3xl p-8 card-hover">
+          <i data-lucide="gauge" class="w-10 h-10 text-purple-300 mb-6"></i>
+          <h3 class="text-white text-xl font-bold mb-4">Điều khiển chuyển động</h3>
+          <p class="text-slate-300 leading-7">
+            Khắt khe về tỷ lệ lỗi gói tin và vòng lặp thời gian thực.
+          </p>
+        </div>
+
+        <div class="fade-up glass rounded-3xl p-8 card-hover">
+          <i data-lucide="factory" class="w-10 h-10 text-red-300 mb-6"></i>
+          <h3 class="text-white text-xl font-bold mb-4">Tự động hóa</h3>
+          <p class="text-slate-300 leading-7">
+            Cần mật độ kết nối cảm biến dày đặc trong khu vực sản xuất.
+          </p>
+        </div>
+
+        <div class="fade-up glass rounded-3xl p-8 card-hover">
+          <i data-lucide="monitor-smartphone" class="w-10 h-10 text-cyan-300 mb-6"></i>
+          <h3 class="text-white text-xl font-bold mb-4">Giám sát từ xa</h3>
+          <p class="text-slate-300 leading-7">
+            Đòi hỏi tốc độ băng thông dữ liệu luồng cực lớn.
+          </p>
+        </div>
+
+        <div class="fade-up glass rounded-3xl p-8 card-hover">
+          <i data-lucide="shield-check" class="w-10 h-10 text-green-300 mb-6"></i>
+          <h3 class="text-white text-xl font-bold mb-4">Hạ tầng dùng chung</h3>
+          <p class="text-slate-300 leading-7">
+            Yêu cầu bảo mật quyền riêng tư và đảm bảo QoS nghiêm ngặt.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- IT OT -->
+  <section class="py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="grid lg:grid-cols-2 gap-20 items-center">
+
+        <div class="fade-up">
+          <span class="inline-flex px-4 py-2 rounded-full bg-slate-100 text-slate-700 font-semibold mb-6">
+            Sự hội tụ IT & OT
+          </span>
+
+          <h2 class="text-4xl md:text-5xl font-extrabold mb-8">
+            Kết nối hai thế giới
+            <span class="text-red-600">IT và OT</span>
+          </h2>
+
+          <p class="text-lg text-slate-600 leading-9 mb-10">
+            Tháp tự động hóa truyền thống tạo ra khoảng cách lớn giữa
+            hệ thống quản trị IT và tầng OT cấp trường.
+            5G cùng SDN và OPC UA giúp phá bỏ rào cản này.
+          </p>
+
+          <div class="space-y-6">
+
+            <div class="flex gap-5">
+              <div class="w-14 h-14 rounded-2xl gradient-red flex items-center justify-center shrink-0">
+                <i data-lucide="server" class="w-7 h-7 text-white"></i>
+              </div>
+
+              <div>
+                <h3 class="text-xl font-bold mb-2">
+                  Cấp quản trị IT
+                </h3>
+                <p class="text-slate-600 leading-8">
+                  Dùng giao thức IP tiêu chuẩn hóa, linh hoạt nhưng thiếu tính thời gian thực.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-5">
+              <div class="w-14 h-14 rounded-2xl gradient-ai flex items-center justify-center shrink-0">
+                <i data-lucide="workflow" class="w-7 h-7 text-white"></i>
+              </div>
+
+              <div>
+                <h3 class="text-xl font-bold mb-2">
+                  Giải pháp hội tụ
+                </h3>
+                <p class="text-slate-600 leading-8">
+                  OPC UA giúp đồng nhất trao đổi dữ liệu và SDN cho phép cấu hình linh hoạt toàn hệ thống.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-5">
+              <div class="w-14 h-14 rounded-2xl bg-slate-900 flex items-center justify-center shrink-0">
+                <i data-lucide="cpu" class="w-7 h-7 text-cyan-300"></i>
+              </div>
+
+              <div>
+                <h3 class="text-xl font-bold mb-2">
+                  Cấp trường OT
+                </h3>
+                <p class="text-slate-600 leading-8">
+                  Nhiều giao thức Fieldbus và Industrial Ethernet gây khó khăn khi tích hợp.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="fade-up relative">
+          <div class="rounded-[32px] overflow-hidden shadow-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=1400&auto=format&fit=crop"
+              alt="Industrial Automation"
+              class="w-full h-[700px] object-cover"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="absolute -bottom-8 left-8 right-8 glass rounded-3xl p-8">
+            <div class="grid grid-cols-3 gap-4">
+              <div class="text-center">
+                <h4 class="text-3xl font-bold text-white">5G</h4>
+                <p class="text-slate-300 text-sm mt-2">Core Network</p>
+              </div>
+
+              <div class="text-center">
+                <h4 class="text-3xl font-bold text-white">TSN</h4>
+                <p class="text-slate-300 text-sm mt-2">Ethernet thời gian thực</p>
+              </div>
+
+              <div class="text-center">
+                <h4 class="text-3xl font-bold text-white">SDN</h4>
+                <p class="text-slate-300 text-sm mt-2">Điều phối thông minh</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section id="architecture" class="py-28 bg-[#F8F9FB]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-4xl mx-auto mb-24 fade-up">
+        <span class="inline-flex px-4 py-2 rounded-full bg-cyan-50 text-cyan-700 font-semibold mb-6">
+          PHẦN 3 • TACNET 4.0
+        </span>
+
+        <h2 class="text-4xl md:text-5xl font-extrabold mb-8">
+          Kiến trúc hội tụ
+          <span class="text-cyan-600">5G + TSN + SDN</span>
+        </h2>
+
+        <p class="text-xl text-slate-600 leading-9">
+          TACNET 4.0 kết nối liền mạch thiết bị vật lý, mạng vô tuyến,
+          mạng lõi và hệ thống điều phối thông minh trong một kiến trúc duy nhất.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+
+        <div class="bg-white rounded-[28px] p-10 shadow-lg card-hover fade-up">
+          <div class="w-16 h-16 rounded-2xl gradient-red flex items-center justify-center mb-8">
+            <i data-lucide="hard-drive" class="w-8 h-8 text-white"></i>
+          </div>
+
+          <h3 class="text-2xl font-bold mb-5">
+            Thiết bị vật lý
+          </h3>
+
+          <p class="text-slate-600 leading-8">
+            Đầu cuối dữ liệu kết nối với thiết bị truyền thông DCE/UE 5G
+            để số hóa tín hiệu cấp trường.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-[28px] p-10 shadow-lg card-hover fade-up">
+          <div class="w-16 h-16 rounded-2xl gradient-ai flex items-center justify-center mb-8">
+            <i data-lucide="radio" class="w-8 h-8 text-white"></i>
+          </div>
+
+          <h3 class="text-2xl font-bold mb-5">
+            Hạ tầng truyền dẫn
+          </h3>
+
+          <p class="text-slate-600 leading-8">
+            Giao tiếp qua RAN và được xử lý tại 5G Core với kiến trúc hướng dịch vụ.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-[28px] p-10 shadow-lg card-hover fade-up">
+          <div class="w-16 h-16 rounded-2xl bg-slate-900 flex items-center justify-center mb-8">
+            <i data-lucide="git-branch-plus" class="w-8 h-8 text-cyan-300"></i>
+          </div>
+
+          <h3 class="text-2xl font-bold mb-5">
+            Mạng mềm dẻo
+          </h3>
+
+          <p class="text-slate-600 leading-8">
+            Kiểm soát và định tuyến luồng dữ liệu thông minh thông qua SDN.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-[28px] p-10 shadow-lg card-hover fade-up">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-cyan-500 to-purple-600 flex items-center justify-center mb-8">
+            <i data-lucide="clock-3" class="w-8 h-8 text-white"></i>
+          </div>
+
+          <h3 class="text-2xl font-bold mb-5">
+            Đảm bảo thời gian thực
+          </h3>
+
+          <p class="text-slate-600 leading-8">
+            TSN đảm bảo độ trễ xác định cho các hệ thống điều khiển công nghiệp.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="mt-24 bg-[#081120] rounded-[36px] p-10 md:p-16 overflow-hidden relative fade-up">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10">
+          <div class="max-w-3xl">
+            <h3 class="text-4xl font-bold text-white mb-6">
+              Tích hợp 5G và TSN
+            </h3>
+
+            <p class="text-xl text-slate-300 leading-9 mb-14">
+              5G đóng vai trò như một “TSN Bridge” ảo,
+              giúp giấu đi sự phức tạp của mạng vô tuyến
+              và đảm bảo đồng bộ thời gian trên toàn hệ thống.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-8">
+
+            <div class="glass rounded-3xl p-8">
+              <i data-lucide="layers-3" class="w-10 h-10 text-cyan-300 mb-6"></i>
+              <h4 class="text-white text-2xl font-bold mb-4">
+                Chuyển đổi minh bạch
+              </h4>
+              <p class="text-slate-300 leading-8">
+                5G hoạt động như TSN Bridge ảo trong toàn bộ cấu trúc hệ thống.
+              </p>
+            </div>
+
+            <div class="glass rounded-3xl p-8">
+              <i data-lucide="arrow-right-left" class="w-10 h-10 text-purple-300 mb-6"></i>
+              <h4 class="text-white text-2xl font-bold mb-4">
+                Ánh xạ QoS
+              </h4>
+              <p class="text-slate-300 leading-8">
+                TSN Translator ánh xạ Ethernet sang PDU Session chuẩn 5G.
+              </p>
+            </div>
+
+            <div class="glass rounded-3xl p-8">
+              <i data-lucide="timer-reset" class="w-10 h-10 text-red-300 mb-6"></i>
+              <h4 class="text-white text-2xl font-bold mb-4">
+                Đồng bộ thời gian
+              </h4>
+              <p class="text-slate-300 leading-8">
+                Sử dụng gPTP để đảm bảo đồng bộ toàn mạng với độ trễ siêu thấp.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MDMO -->
+  <section class="py-28 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-4xl mx-auto mb-24 fade-up">
+        <span class="inline-flex px-4 py-2 rounded-full bg-red-50 text-red-600 font-semibold mb-6">
+          MDMO System
+        </span>
+
+        <h2 class="text-4xl md:text-5xl font-extrabold mb-8">
+          Hệ thống điều phối đa miền
+        </h2>
+
+        <p class="text-xl text-slate-600 leading-9">
+          Tự động hóa việc điều phối toàn bộ mạng thay vì cấu hình thủ công
+          từng thiết bị riêng lẻ.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="fade-up bg-[#F8F9FB] rounded-3xl p-10 card-hover">
+          <i data-lucide="sparkles" class="w-12 h-12 text-red-600 mb-8"></i>
+
+          <h3 class="text-2xl font-bold mb-5">
+            Tự động hóa toàn diện
+          </h3>
+
+          <p class="text-slate-600 leading-8">
+            Hệ thống tự điều phối toàn mạng lưới thay vì kỹ sư phải cấu hình thủ công.
+          </p>
+        </div>
+
+        <div class="fade-up bg-[#F8F9FB] rounded-3xl p-10 card-hover">
+          <i data-lucide="slice" class="w-12 h-12 text-cyan-600 mb-8"></i>
+
+          <h3 class="text-2xl font-bold mb-5">
+            Network Slicing
+          </h3>
+
+          <p class="text-slate-600 leading-8">
+            Tạo các phân vùng mạng ảo độc lập với QoS riêng cho từng Use Case.
+          </p>
+        </div>
+
+        <div class="fade-up bg-[#F8F9FB] rounded-3xl p-10 card-hover">
+          <i data-lucide="refresh-ccw" class="w-12 h-12 text-purple-600 mb-8"></i>
+
+          <h3 class="text-2xl font-bold mb-5">
+            Phục hồi thông minh
+          </h3>
+
+          <p class="text-slate-600 leading-8">
+            Tự động phát hiện lỗi mạng và quản lý đăng ký thiết bị xuyên suốt nhiều miền.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY -->
+  <section id="security" class="py-28 bg-[#081120]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="grid lg:grid-cols-2 gap-20 items-center">
+
+        <div class="fade-up">
+          <span class="inline-flex px-4 py-2 rounded-full bg-cyan-500/10 text-cyan-300 font-semibold mb-6">
+            Security by Design
+          </span>
+
+          <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-8">
+            Bảo mật chủ động
+            <span class="text-cyan-300">ngay từ gốc</span>
+          </h2>
+
+          <p class="text-xl text-slate-300 leading-9 mb-12">
+            Không chỉ bảo vệ vòng ngoài.
+            Hệ thống được thiết kế với triết lý Security by Design
+            để đảm bảo an toàn ở mọi lớp phần mềm và phần cứng.
+          </p>
+
+          <div class="space-y-8">
+
+            <div class="flex gap-5">
+              <div class="w-14 h-14 rounded-2xl gradient-red flex items-center justify-center shrink-0">
+                <i data-lucide="shield" class="w-7 h-7 text-white"></i>
+              </div>
+
+              <div>
+                <h3 class="text-white text-2xl font-bold mb-3">
+                  Bảo mật từ gốc
+                </h3>
+                <p class="text-slate-300 leading-8">
+                  Thiết lập an toàn ở mọi lớp phần mềm và phần cứng thay vì phòng thủ thụ động.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-5">
+              <div class="w-14 h-14 rounded-2xl gradient-ai flex items-center justify-center shrink-0">
+                <i data-lucide="key-round" class="w-7 h-7 text-white"></i>
+              </div>
+
+              <div>
+                <h3 class="text-white text-2xl font-bold mb-3">
+                  Xác thực kép
+                </h3>
+                <p class="text-slate-300 leading-8">
+                  Quản lý khóa mật mã chặt chẽ giữa Thiết bị-Thiết bị và Ứng dụng-Ứng dụng.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-5">
+              <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center shrink-0">
+                <i data-lucide="database-zap" class="w-7 h-7 text-cyan-600"></i>
+              </div>
+
+              <div>
+                <h3 class="text-white text-2xl font-bold mb-3">
+                  Giám sát Big Data
+                </h3>
+                <p class="text-slate-300 leading-8">
+                  QoS Probe liên tục thu thập dữ liệu và phát hiện bất thường theo thời gian thực.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="fade-up">
+          <div class="relative rounded-[36px] overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1400&auto=format&fit=crop"
+              alt="Cyber Security"
+              class="w-full h-[720px] object-cover"
+              loading="lazy"
+            />
+
+            <div class="absolute inset-0 bg-gradient-to-t from-[#081120] via-transparent to-transparent"></div>
+
+            <div class="absolute bottom-8 left-8 right-8">
+              <div class="glass rounded-3xl p-8">
+                <div class="flex items-center justify-between mb-8">
+                  <div>
+                    <p class="text-cyan-300 mb-2">Realtime Monitoring</p>
+                    <h3 class="text-white text-3xl font-bold">
+                      QoS Analytics
+                    </h3>
+                  </div>
+
+                  <div class="w-16 h-16 rounded-full gradient-ai flex items-center justify-center">
+                    <i data-lucide="activity" class="w-8 h-8 text-white"></i>
+                  </div>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden">
+                    <div class="h-full w-[92%] gradient-ai rounded-full"></div>
+                  </div>
+
+                  <div class="flex justify-between text-sm text-slate-300">
+                    <span>Network Integrity</span>
+                    <span>92%</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="py-10 bg-white border-y border-slate-100 overflow-hidden">
+    <div class="flex marquee whitespace-nowrap">
+      <div class="flex gap-20 px-10 text-slate-400 text-lg font-semibold">
+        <span>5G Core</span>
+        <span>TSN</span>
+        <span>SDN</span>
+        <span>Industrial Ethernet</span>
+        <span>OPC UA</span>
+        <span>Network Slicing</span>
+        <span>QoS</span>
+        <span>gPTP</span>
+      </div>
+
+      <div class="flex gap-20 px-10 text-slate-400 text-lg font-semibold">
+        <span>5G Core</span>
+        <span>TSN</span>
+        <span>SDN</span>
+        <span>Industrial Ethernet</span>
+        <span>OPC UA</span>
+        <span>Network Slicing</span>
+        <span>QoS</span>
+        <span>gPTP</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="py-32 bg-[#F8F9FB]">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="relative overflow-hidden rounded-[40px] bg-[#081120] p-12 md:p-20 text-center">
+
+        <div class="absolute top-0 left-0 w-full h-full">
+          <div class="absolute top-10 left-10 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl"></div>
+          <div class="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10">
+          <span class="inline-flex px-4 py-2 rounded-full bg-white/10 text-cyan-300 font-semibold mb-8">
+            Tương lai của kết nối công nghiệp
+          </span>
+
+          <h2 class="text-4xl md:text-6xl font-extrabold text-white mb-8">
+            5G không chỉ là tốc độ.
+            <span class="block mt-3 text-gradient">
+              Đó là nền tảng cho nhà máy thông minh.
+            </span>
+          </h2>
+
+          <p class="text-xl text-slate-300 leading-9 max-w-3xl mx-auto mb-12">
+            Từ robot di động, điều khiển thời gian thực cho tới Network Slicing —
+            tất cả đang hội tụ trong một kiến trúc mạng thế hệ mới.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-5 justify-center">
+            <a href="#overview"
+              class="btn-primary gradient-red text-white px-10 py-5 rounded-full font-bold text-lg shadow-2xl">
+              Bắt đầu khám phá
+            </a>
+
+            <a href="#architecture"
+              class="btn-primary border border-white/15 text-white px-10 py-5 rounded-full font-bold text-lg hover:bg-white/10">
+              Xem kiến trúc TACNET
+            </a>
+          </div>
+
+          <!-- COUNTDOWN -->
+          <div class="mt-16">
+            <p class="text-slate-400 mb-6">
+              Phiên đào tạo tiếp theo bắt đầu sau
+            </p>
+
+            <div class="flex justify-center gap-4">
+              <div class="glass rounded-2xl px-6 py-5 min-w-[90px]">
+                <h3 id="days" class="text-white text-4xl font-bold">00</h3>
+                <p class="text-slate-400 mt-2 text-sm">Ngày</p>
+              </div>
+
+              <div class="glass rounded-2xl px-6 py-5 min-w-[90px]">
+                <h3 id="hours" class="text-white text-4xl font-bold">00</h3>
+                <p class="text-slate-400 mt-2 text-sm">Giờ</p>
+              </div>
+
+              <div class="glass rounded-2xl px-6 py-5 min-w-[90px]">
+                <h3 id="minutes" class="text-white text-4xl font-bold">00</h3>
+                <p class="text-slate-400 mt-2 text-sm">Phút</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white py-10 border-t border-slate-100">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full gradient-red flex items-center justify-center">
+            <i data-lucide="radio-tower" class="w-5 h-5 text-white"></i>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-lg">
+              Đào tạo 5G Công nghiệp 4.0
+            </h3>
+
+            <p class="text-slate-500 text-sm">
+              Hệ thống 5G • Công nghiệp 4.0
+            </p>
+          </div>
+        </div>
+
+        <p class="text-slate-500 text-sm text-center">
+          Nội dung được xây dựng bám sát tài liệu gốc “Giới thiệu kiến trúc mạng 5G cho các Use Case Công nghiệp 4.0”
+        </p>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- FOMO TOAST -->
+  <div id="toast"
+    class="fixed bottom-6 right-6 z-50 hidden fomo-toast">
+    <div class="bg-white shadow-2xl rounded-2xl p-5 border border-slate-100 flex items-start gap-4 max-w-sm">
+      <div class="w-12 h-12 rounded-full gradient-ai flex items-center justify-center shrink-0">
+        <i data-lucide="bell-ring" class="w-6 h-6 text-white"></i>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-slate-900 mb-1">
+          Có người vừa xem phần TACNET 4.0
+        </h4>
+
+        <p class="text-slate-500 text-sm leading-6">
+          Hệ thống kiến trúc hội tụ 5G + TSN đang được quan tâm nhiều nhất.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Scroll animation
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      })
+    },{threshold:0.1});
+
+    document.querySelectorAll('.fade-up').forEach(el=>{
+      observer.observe(el);
+    });
+
+    // Counter animation
+    const counters = document.querySelectorAll('.counter');
+
+    counters.forEach(counter=>{
+      const updateCounter = ()=>{
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+
+        const increment = target / 40;
+
+        if(count < target){
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(updateCounter,40);
+        }else{
+          counter.innerText = target;
+        }
+      }
+
+      updateCounter();
+    });
+
+    // Countdown
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 7);
+
+    function updateCountdown(){
+      const now = new Date();
+      const diff = targetDate - now;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+      document.getElementById('days').innerText = String(days).padStart(2,'0');
+      document.getElementById('hours').innerText = String(hours).padStart(2,'0');
+      document.getElementById('minutes').innerText = String(minutes).padStart(2,'0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown,60000);
+
+    // FOMO Toast
+    const toast = document.getElementById('toast');
+
+    setTimeout(()=>{
+      toast.classList.remove('hidden');
+    },4000);
+
+    setTimeout(()=>{
+      toast.style.display = 'none';
+    },12000);
+
+  </script>
+
+</body>
+</html>
